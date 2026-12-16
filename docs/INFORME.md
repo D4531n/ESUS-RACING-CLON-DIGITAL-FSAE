@@ -6,7 +6,7 @@ Este informe es para revisarlo corriéndolo. Cada afirmación trae el comando qu
 
 - **Las cuentas están bien hechas.** Tres métodos distintos dan lo mismo, y la energía cuadra dentro de 0,3 %.
 - **El modelo todavía no se ha comparado con una vuelta real del E14.** No tenemos registros de voltaje y corriente del auto andando. Es lo que falta para confiar en el valor exacto.
-- **Para elegir el pack ya sirve.** El consumo calculado es más alto que el de los autos reales de un ritmo parecido, así que el error va hacia el lado seguro.
+- **Para elegir el pack sirve como caso pesimista.** A ritmo lento calculamos lo mismo que gastan los autos reales. A fondo calculamos casi el doble. El error va hacia el lado seguro, pero puede hacer comprar celdas de más.
 
 ## Revísalo en tu computador
 
@@ -37,11 +37,20 @@ Ojo con lo que prueba cada fila. OptimumLap, ode45 y Simulink son programas dist
 
 ## Contra autos reales
 
-La FSAE publica la energía que midió en cada auto durante el endurance. Juntamos 45 autos que terminaron las 22 vueltas en Michigan en 2022, 2025 y 2026.
+La FSAE publica la energía que midió en cada auto durante el endurance. Juntamos 45 autos que terminaron las 22 vueltas en Michigan en 2022, 2025 y 2026, y los comparamos con el nuestro al mismo ritmo.
 
 ![Consumo contra autos reales](img/consumo_oficial.png)
 
-Nuestro cálculo da 6,43 kWh. Los 12 autos de ritmo parecido gastaron entre 2,8 y 6,3 kWh, con mediana 4,1: **calculamos más consumo que todos ellos**. Nuestro valor sale alto por dos razones conocidas: no recupera energía al frenar, y supone un piloto que acelera a fondo hasta el último punto antes de frenar.
+| Límite de potencia | Ritmo calculado | Calculamos | Autos reales de ese ritmo (mediana) | Diferencia |
+|---|---|---|---|---|
+| 10 kW | 85 s/km | 3,7 kWh | 3,7 kWh | igual |
+| 16 kW | 81 s/km | 4,9 kWh | 3,8 kWh | 30 % más |
+| 26 kW | 78 s/km | 6,3 kWh | 4,1 kWh | 54 % más |
+| Sin límite | 76 s/km | 7,8 kWh | 4,1 kWh | 89 % más |
+
+Mientras más a fondo, más exageramos. Hay tres causas probables: el cálculo no recupera energía al frenar, supone un piloto que acelera hasta el último punto antes de frenar, y usa un agarre en curva conservador. El trazado es el de 2019, así que los ritmos tampoco son idénticos.
+
+**Qué significa:** las distancias y los límites de potencia de este informe son el caso pesimista. El auto real debería gastar menos.
 
 Reproducir: `ejemplo_6_contra_autos_reales`. Fuentes, tablas *Energy Meter*: [2022](https://www.fsaeonline.com/CompResources/2022/1eed5fd6-ae07-4aac-a9e2-58358188140d/FSAE_MI6_E_2022_results.pdf), [2025](https://www.fsaeonline.com/CompResources/2025/8f030a58-d9e4-49b8-bc83-6ca16c7ce715/FSAE_2025_MI6_results.pdf) y [2026](https://www.fsaeonline.com/CompResources/2026/07af50d8-cbb6-4b9b-aaf8-5ff6a7e44057/FSAE_2026_MI6_results.pdf).
 
@@ -60,11 +69,12 @@ El objetivo es reemplazar las LiPo Melasta, que están en mal estado, por celdas
 
 **Recomendación: P50B en 100S4P.** Mantiene el voltaje actual (420 V lleno), suma 2 kWh y deja el auto unos 6 kg más pesado. El límite de potencia cuesta 3 s por vuelta de 2,2 km frente a ir a fondo.
 
-Tres condiciones antes de comprar:
+Cuatro condiciones antes de comprar:
 
-1. **Necesita refrigeración.** La columna "celdas suben" supone que no se enfrían. Partiendo a 25 °C, 53 °C más dan 78 °C, y la regla EV.7.5.2 permite 60 °C.
-2. **Los módulos caben en la regla EV.5.1.1** (120 V, 6 MJ y 12 kg) con hasta 19 celdas en serie por módulo, o sea 6 módulos. Falta el diseño mecánico y la protección de cada celda en paralelo (EV.6.6.3).
-3. **Las LiPo de la tabla están calculadas como nuevas.** Las nuestras están degradadas, así que el auto de hoy rinde menos que esa fila.
+1. **Medir una vuelta real.** Si el E14 gasta como los autos de su ritmo, unos 4,1 kWh, el 100S3P de 5,4 kWh también terminaría, con 100 celdas menos. Si gasta como dice el cálculo, hace falta el 100S4P.
+2. **Necesita refrigeración.** La columna "celdas suben" supone que no se enfrían. Partiendo a 25 °C, 53 °C más dan 78 °C, y la regla EV.7.5.2 permite 60 °C.
+3. **Los módulos caben en la regla EV.5.1.1** (120 V, 6 MJ y 12 kg) con hasta 19 celdas en serie por módulo, o sea 6 módulos. Falta el diseño mecánico y la protección de cada celda en paralelo (EV.6.6.3).
+4. **Las LiPo de la tabla están calculadas como nuevas.** Las nuestras están degradadas, así que el auto de hoy rinde menos que esa fila.
 
 Reproducir: `ejemplo_2_pack` para un pack, `comparar_packs` para la tabla completa.
 
@@ -80,7 +90,7 @@ Varios datos del auto son supuestos. Se movieron todos a la vez, cada uno dentro
 
 En las mismas 100 combinaciones, las LiPo llegan a entre 14,2 y 16,6 km. La ventaja del pack nuevo no depende de los supuestos. Reproducir: `[T,r] = incertidumbre('P50B',100,4)`.
 
-Un detalle de la tabla de packs: varios llegan justo a 19,5 o 21,7 km porque el cálculo no parte una vuelta con menos de 5 % de carga.
+Dos detalles de la tabla de packs. El límite de potencia se ajusta para gastar el 90 % de cada pack, así que la energía total siempre calza con su tamaño. Y varios llegan justo a 19,5 o 21,7 km porque el cálculo no parte una vuelta con menos de 5 % de carga.
 
 ## Lo que falta medir
 

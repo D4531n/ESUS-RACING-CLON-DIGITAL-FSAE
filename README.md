@@ -61,7 +61,7 @@ Trabaja en una rama, corre `probar_todo` y abre un pull request con lo que cambi
 
 ## Cuánto creerle
 
-El [informe](docs/INFORME.md) muestra cada resultado con el comando que lo reproduce, la comparación con autos reales y lo que todavía no está medido. En corto: las cuentas están comprobadas, pero el modelo **todavía no se compara con una vuelta real del E14**.
+El [informe](docs/INFORME.md) muestra cada resultado con el comando que lo reproduce, la comparación con autos reales y lo que todavía no está medido. En corto: las cuentas están comprobadas, pero a fondo calculamos casi el doble de energía que los autos reales de ritmo parecido, y **todavía no hay una vuelta medida del E14** para corregirlo.
 
 ## Licencias
 
