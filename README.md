@@ -2,11 +2,18 @@
 
 Modelo en MATLAB y Simulink del E14, el auto eléctrico de Formula SAE de ESUS Racing (USACH). Sirve para probar cambios en el auto antes de fabricarlos o comprarlos: packs de baterías, relación de cadena, masa, aerodinámica, suspensión.
 
+**[Informe de resultados](docs/INFORME.md)** · [Ficha de datos del auto](FICHA.md) · [Cómo aportar](CONTRIBUTING.md)
+
 ![El modelo en Simulink: a la izquierda la plantilla de MathWorks, a la derecha el E14](carroceria/antes_y_ahora.png)
 
 ## Partir en tres pasos
 
-1. Descarga el repositorio (botón **Code > Download ZIP**, o `git clone`).
+1. Clona el repositorio, o bájalo con el botón **Code > Download ZIP**:
+
+   ```
+   git clone https://github.com/D4531n/ESUS-RACING-CLON-DIGITAL-FSAE.git
+   ```
+
 2. Abre MATLAB R2025b en esa carpeta.
 3. Escribe:
 
@@ -57,7 +64,7 @@ Los tres niveles leen los mismos datos: [`esus_params.m`](esus_params.m) para el
 - **Otra celda:** copia un bloque de `pack/celdas.json`, cambia los valores y corre `endurance_e14('TU_CELDA',100,4)`.
 - **Otra pista:** agrega un CSV en `pistas/` con largo, radio y sentido de cada tramo.
 
-Trabaja en una rama, corre `probar_todo` y abre un pull request con lo que cambió y por qué. Si tocaste Simulink, corre `probar_todo auto`.
+Los cambios entran por una rama y un pull request. Los pasos están en [cómo aportar](CONTRIBUTING.md).
 
 ## Cuánto creerle
 
