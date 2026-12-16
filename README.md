@@ -19,15 +19,18 @@ Modelo en MATLAB y Simulink del E14, el auto eléctrico de Formula SAE de ESUS R
 
 ```matlab
 iniciar
-probar_todo
+open recorrido
 ```
 
-En menos de un minuto tienes el modelo listo y una lista de pruebas que dice PASA o FALLA, cada una con el resultado y el valor que debería dar.
+Se abre [`recorrido.m`](recorrido.m), un live script que explica el clon en siete secciones, con texto, código y gráficos juntos. Pon el cursor en una sección, aprieta Ctrl+Enter y mira qué sale. Solo necesita MATLAB.
+
+Después corre `probar_todo`: en menos de un minuto muestra una lista de pruebas que dice PASA o FALLA, cada una con el resultado y el valor que debería dar.
 
 ## Qué puedes correr
 
 | Ejemplo | Qué responde | Necesita | Demora |
 |---|---|---|---|
+| `open recorrido` | Qué es el clon y cómo se usa, paso a paso. **Parte por aquí** | MATLAB | A tu ritmo |
 | `ejemplo_1_vuelta` | Velocidad, torque y potencia en una vuelta de endurance | MATLAB | 1 s |
 | `ejemplo_2_pack` | Si un pack termina los 22 km, y con qué límite de potencia | MATLAB | 3 s |
 | `ejemplo_3_cambiar_dato` | Qué pasa con el tiempo si cambia un dato del auto | MATLAB | 2 s |
@@ -36,7 +39,7 @@ En menos de un minuto tienes el modelo listo y una lista de pruebas que dice PAS
 | `ver_animacion` | El E14 andando en 3D, en la recta de 75 m. Correr antes `iniciar auto` | Simulink | 2 min |
 | `ejemplo_6_contra_autos_reales` | Nuestro consumo contra el medido por la FSAE en 45 autos | MATLAB | 2 s |
 
-Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora un par de minutos la primera vez.
+Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora entre 2 y 6 minutos la primera vez.
 
 ![Skidpad con piloto](docs/img/skidpad.png)
 
@@ -45,7 +48,16 @@ Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que dem
 | Para | Hace falta |
 |---|---|
 | Cálculos rápidos | MATLAB R2025b |
-| Auto completo | Además Simulink, Simscape, Multibody, Driveline, Electrical y Battery, y el compilador gratuito MinGW-w64. `iniciar auto` avisa si falta algo |
+| Auto completo | Además Simulink, Simscape, Multibody, Driveline, Electrical y Battery, y el compilador gratuito MinGW-w64. `iniciar auto` avisa si falta algo. Simscape Fluids no hace falta |
+
+## Si algo te parece raro
+
+| Qué ves | Qué es |
+|---|---|
+| `iniciar auto` se queda quieto varios minutos | Es normal la primera vez: demora entre 2 y 6. Espera a que diga `Listo` |
+| Muchos avisos de `AirOilPiston` al cargar el auto | La plantilla de MathWorks trae piezas hidráulicas que piden Simscape Fluids. El E14 las tiene apagadas. Baja la última versión del repositorio: ya no llenan la pantalla |
+| `Falta un compilador de C` | Instala gratis MinGW-w64 desde Home > Add-Ons y cierra y abre MATLAB |
+| Una prueba dice FALLA | No uses los resultados. Abre un issue con lo que salió y tu versión de MATLAB |
 
 ## Cómo está armado
 

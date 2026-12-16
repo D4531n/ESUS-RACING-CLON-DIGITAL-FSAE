@@ -10,6 +10,7 @@ simulink/trabajo/work/
 sm_car_@_*.mat
 __pycache__/
 resultados/probar_todo.csv
+resultados/avisos_carga.txt
 
 # Mallas 3D de una pista que el E14 no usa (80 MB)
 simulink/trabajo/Libraries/Event/Scene/CRG_Hockenheim/*.stl
