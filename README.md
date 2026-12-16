@@ -26,6 +26,7 @@ En menos de un minuto tienes el modelo listo y una lista de pruebas que dice PAS
 | `ejemplo_3_cambiar_dato` | Qué pasa con el tiempo si cambia un dato del auto | MATLAB | 2 s |
 | `ejemplo_4_aceleracion` | 75 m con el auto completo: suspensión, neumáticos, motor y pack | Simulink | 1 min |
 | `ejemplo_5_ocho` | Skidpad con piloto: cuánto aguanta antes de salirse de la línea | Simulink | 4 min |
+| `ver_animacion` | El E14 andando en 3D, en la recta de 75 m. Correr antes `iniciar auto` | Simulink | 2 min |
 | `ejemplo_6_contra_autos_reales` | Nuestro consumo contra el medido por la FSAE en 45 autos | MATLAB | 2 s |
 
 Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora un par de minutos la primera vez.
