@@ -40,7 +40,7 @@ La FSAE publica la energía que midió en cada auto durante el endurance. Juntam
 
 ![Consumo contra autos reales](img/consumo_oficial.png)
 
-Nuestro cálculo da 6,43 kWh. Los autos de un ritmo parecido gastaron entre 3,3 y 6,3 kWh. Nuestro valor sale alto por dos razones conocidas: no recupera energía al frenar, y supone un piloto que acelera a fondo hasta el último punto antes de frenar.
+Nuestro cálculo da 6,43 kWh. Los 12 autos de ritmo parecido gastaron entre 2,8 y 6,3 kWh, con mediana 4,1: **calculamos más consumo que todos ellos**. Nuestro valor sale alto por dos razones conocidas: no recupera energía al frenar, y supone un piloto que acelera a fondo hasta el último punto antes de frenar.
 
 Reproducir: `ejemplo_6_contra_autos_reales`. Fuentes, tablas *Energy Meter*: [2022](https://www.fsaeonline.com/CompResources/2022/1eed5fd6-ae07-4aac-a9e2-58358188140d/FSAE_MI6_E_2022_results.pdf), [2025](https://www.fsaeonline.com/CompResources/2025/8f030a58-d9e4-49b8-bc83-6ca16c7ce715/FSAE_2025_MI6_results.pdf) y [2026](https://www.fsaeonline.com/CompResources/2026/07af50d8-cbb6-4b9b-aaf8-5ff6a7e44057/FSAE_2026_MI6_results.pdf).
 
