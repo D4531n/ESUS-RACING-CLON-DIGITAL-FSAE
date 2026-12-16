@@ -1,0 +1,9 @@
+function steeringAngle = lateralDrivingController(referencePose, currentPose, v_x, direction, L, MAX_DEG, K, K_rev, x_pts, y_pts, yaw_pts, dist_pts, E14) %#codegen
+% Piloto E14: volante = relacion * (curva que viene + error de rumbo + error de costado). Angulo en el volante [rad], positivo a la izquierda.
+% Los errores se miden al costado del auto (primer punto de la vista previa). Solo la curvatura se mira adelantada.
+% E14 = [relacion de direccion, subviraje s2/m, peso del rumbo, anticipacion s]
+a = yaw_pts(1); e = -sin(a)*(x_pts(1)-currentPose(1)) + cos(a)*(y_pts(1)-currentPose(2));      % positivo: la pista queda a la izquierda
+psi = atan2(sin(a-currentPose(3)),cos(a-currentPose(3))); v = abs(v_x); n = numel(yaw_pts); d = dist_pts(n)-dist_pts(1);
+u = min(max(2*E14(4)*v,1),d); z = 1+(n-1)*u/max(d,0.1); i = min(floor(z),n-1); curva = (yaw_pts(i)+(z-i)*(yaw_pts(i+1)-yaw_pts(i))-a)/u;
+rueda = curva*(L + E14(2)*v^2) + E14(3)*psi + atan(K*e/(v+1)); m = MAX_DEG*pi/180; steeringAngle = m*tanh(E14(1)*rueda/m);
+end

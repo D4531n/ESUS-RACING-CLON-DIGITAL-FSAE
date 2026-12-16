@@ -1,0 +1,75 @@
+{
+ "E14_Fuselaje": {
+  "piezas": [
+   "pieza_MORRO_v3d_0",
+   "pieza_TAPA_v3d_0",
+   "pieza_LATERALES_v4d_0",
+   "pieza_LATERALES_v4d_1",
+   "pieza_LATERAL_TRASERO_CORTO_v3_0",
+   "pieza_LATERAL_TRASERO_CORTO_v3_1"
+  ],
+  "triangulos": 57030,
+  "caja_m": [
+   [
+    -1.3726,
+    -0.3604,
+    0.1044
+   ],
+   [
+    1.0389,
+    0.3614,
+    0.7937
+   ]
+  ]
+ },
+ "E14_Piso": {
+  "piezas": [
+   "pieza_BANERA_v8_0"
+  ],
+  "triangulos": 17696,
+  "caja_m": [
+   [
+    -1.8011,
+    -0.3614,
+    0.0595
+   ],
+   [
+    -0.0468,
+    0.3614,
+    0.1845
+   ]
+  ]
+ },
+ "E14_Chasis": {
+  "piezas": [
+   "chasis_v6"
+  ],
+  "triangulos": 7596,
+  "caja_m": [
+   [
+    -1.945,
+    -0.3209,
+    0.0688
+   ],
+   [
+    0.7216,
+    0.3209,
+    1.2538
+   ]
+  ]
+ },
+ "calce_mm": {
+  "LiF1": 20.6,
+  "LiR1": 18.8,
+  "UiF1": 18.7,
+  "UiR1": 21.4,
+  "Sc1": 42.1,
+  "Bp1": 29.9,
+  "LiF2": 16.8,
+  "LiR2": 15.9,
+  "UiF2": 16.5,
+  "UiR2": 14.8,
+  "Sc2": 40.2,
+  "Bp2": 27.0
+ }
+}

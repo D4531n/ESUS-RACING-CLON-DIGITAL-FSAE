@@ -1,0 +1,65 @@
+component emrax_bamocar
+% EMRAX 228 + Bamocar D3
+% Motor e inversor promediados, sin conmutacion. La energia cierra por ecuacion:
+% lo que entra por la barra = trabajo en el eje + calor.
+nodes
+    p = foundation.electrical.electrical;              % +:left
+    n = foundation.electrical.electrical;              % -:left
+    H = foundation.thermal.thermal;                    % H:left
+    R = foundation.mechanical.rotational.rotational;   % R:right
+    C = foundation.mechanical.rotational.rotational;   % C:right
+end
+inputs
+    Tp = {0,'N*m'};   % Tped:left
+end
+outputs
+    Wo = {0,'rad/s'}; % w:right
+    To = {0,'N*m'};   % T:right
+    Io = {0,'A'};     % Ifase:right
+    Qo = {0,'W'};     % calor:right
+end
+parameters
+    w_t  = {[0 1 2],'rad/s'};              % Velocidades de la tabla
+    V_t  = {[300 370],'V'};                % Voltajes de la tabla
+    x_t  = {[0 0.5 1],'1'};                % Fraccion del torque maximo
+    Tm_t = {ones(3,2),'N*m'};              % Torque maximo (velocidad, voltaje)
+    I_t  = {ones(3,3,2),'A'};              % Corriente de fase eficaz (velocidad, fraccion, voltaje)
+    tau  = {3.2e-3,'s'};                   % Retardo del lazo de corriente
+    Rs   = {8.45e-3,'Ohm'};                % Resistencia por fase, en caliente
+    kl   = {1.2,'W*s/rad'};                % Hierro y roce, parte lineal
+    kc   = {0.002,'W*s^2/rad^2'};          % Hierro, parte cuadratica
+    P0   = {300,'W'};                      % Inversor, parte fija
+    ki   = {6,'W/A'};                      % Inversor, parte proporcional a la corriente
+    Cdc  = {320e-6,'F'};                   % Condensador de la barra
+end
+parameters (Access=private)
+    dw = {0.5,'rad/s'};  dT = {1,'N*m'};   % ancho de las transiciones suaves
+end
+variables
+    v = {value={370,'V'},priority=priority.high};    % Voltaje de la barra
+    T = {value={0,'N*m'},priority=priority.high};    % Torque en el eje
+    i = {0,'A'};  im = {0,'A'};  w = {0,'rad/s'};  Ifase = {0,'A'};  q = {0,'W'};
+end
+branches
+    i : p.i -> n.i;
+    T : C.t -> R.t;
+    q : * -> H.Q;
+end
+equations
+    v == p.v - n.v;
+    w == R.w - C.w;
+    let
+        wp = (w + sqrt(w^2 + dw^2))/2;                                   % max(w,0) sin quiebre
+        Tm = tablelookup(w_t,V_t,Tm_t,wp,v,interpolation=linear,extrapolation=nearest);
+        Tq = (Tp + Tm - sqrt((Tp - Tm)^2 + dT^2))/2;                     % min(Tp,Tm) sin quiebre: el solver no se reinicia en el limite
+        x  = T/(Tm + {1e-3,'N*m'});
+    in
+        tau*T.der == Tq + dT^2/4/(Tm + {1,'N*m'}) - T;                   % el segundo termino deja T = 0 con pedal en cero
+        Ifase == tablelookup(w_t,x_t,V_t,I_t,wp,x,v,interpolation=linear,extrapolation=nearest);
+        q == kl*wp + kc*wp^2 + P0 + 3*Rs*Ifase^2 + ki*Ifase;
+    end
+    v*im == T*w + q;          % balance de potencia
+    i == im + Cdc*v.der;      % mas el condensador
+    Wo == w;  To == T;  Io == Ifase;  Qo == q;
+end
+end

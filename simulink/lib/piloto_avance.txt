@@ -1,0 +1,26 @@
+function [ref_z,ad,ref_x,ref_y,ref_ayaw,vTarget,ld,cp,  simres, ...
+          pp_preview_x_pts, pp_preview_y_pts, pp_preview_yaw_pts, pp_preview_dist_pts, pp_preview_speed_pts,ds] = ...
+          getPoseCurRef(p,q,posx,posy,posz,speed,xywin,yaw,dist,pd, ...
+                        maxld, minSpd, speedGain, s, nPreviewPoints) %#codegen
+% Piloto E14: donde va el auto en la pista y que tiene por delante.
+% El avance s es un estado continuo: ds/dt = 60*(distancia que falta para quedar al costado del auto). No hay busqueda ni saltos,
+% y por eso el solver no se reinicia. La plantilla buscaba el punto mas cercano y rehacia cinco interpolaciones completas cada vez.
+n = length(posx); cerrada = hypot(posx(n)-posx(1),posy(n)-posy(1)) < 2;
+[x,y,~,a] = punto(s); t = cos(a)*(p(1)-x) + sin(a)*(p(2)-y); ds = 60*t; ad = s + t;          % t corrige el atraso del estado
+[x,y,~,a,v0] = punto(ad); ld = abs(-sin(a)*(p(1)-x) + cos(a)*(p(2)-y));
+[ref_x,ref_y,ref_z,ref_ayaw] = punto(ad + pd);
+if ld < maxld, vTarget = v0*speedGain; else, vTarget = sign(v0)*minSpd; end
+cp = [p(1);p(2);q(3)*180/pi]'; simres = zeros(1,17); simres(13:15) = [p(1) p(2) ad];
+pp_preview_dist_pts = ad + linspace(0, pd, nPreviewPoints);
+pp_preview_x_pts = zeros(1,nPreviewPoints); pp_preview_y_pts = pp_preview_x_pts; pp_preview_yaw_pts = pp_preview_x_pts; pp_preview_speed_pts = pp_preview_x_pts;
+for k = 1:nPreviewPoints
+    [pp_preview_x_pts(k),pp_preview_y_pts(k),~,pp_preview_yaw_pts(k),pp_preview_speed_pts(k)] = punto(pp_preview_dist_pts(k));
+end
+    function [x,y,z,a,v] = punto(u)
+        L = dist(n)-dist(1); g = 0; e = 0;
+        if cerrada, m = floor((u-dist(1))/L); u = u-m*L; g = m*(yaw(n)-yaw(1)); else, e = max(0,u-dist(n)) + min(0,u-dist(1)); u = u-e; end
+        i = 1; j = n; while j-i > 1, m2 = floor((i+j)/2); if dist(m2) <= u, i = m2; else, j = m2; end, end
+        f = (u-dist(i))/(dist(i+1)-dist(i)); a = yaw(i)+f*(yaw(i+1)-yaw(i))+g; v = speed(i)+f*(speed(i+1)-speed(i)); z = posz(i)+f*(posz(i+1)-posz(i));
+        x = posx(i)+f*(posx(i+1)-posx(i))+e*cos(a); y = posy(i)+f*(posy(i+1)-posy(i))+e*sin(a);     % pista abierta: sigue derecho
+    end
+end

@@ -1,0 +1,65 @@
+# ESUS Racing: clon digital FSAE
+
+Modelo en MATLAB y Simulink del E14, el auto eléctrico de Formula SAE de ESUS Racing (USACH). Sirve para probar cambios en el auto antes de fabricarlos o comprarlos: packs de baterías, relación de cadena, masa, aerodinámica, suspensión.
+
+![Skidpad con piloto](docs/img/skidpad.png)
+
+## Partir en tres pasos
+
+1. Descarga el repositorio (botón **Code > Download ZIP**, o `git clone`).
+2. Abre MATLAB R2025b en esa carpeta.
+3. Escribe:
+
+```matlab
+iniciar
+probar_todo
+```
+
+En menos de un minuto tienes el modelo listo y una lista de pruebas que dice PASA o FALLA, cada una con el resultado y el valor que debería dar.
+
+## Qué puedes correr
+
+| Ejemplo | Qué responde | Necesita | Demora |
+|---|---|---|---|
+| `ejemplo_1_vuelta` | Velocidad, torque y potencia en una vuelta de endurance | MATLAB | 1 s |
+| `ejemplo_2_pack` | Si un pack termina los 22 km, y con qué límite de potencia | MATLAB | 3 s |
+| `ejemplo_3_cambiar_dato` | Qué pasa con el tiempo si cambia un dato del auto | MATLAB | 2 s |
+| `ejemplo_4_aceleracion` | 75 m con el auto completo: suspensión, neumáticos, motor y pack | Simulink | 1 min |
+| `ejemplo_5_ocho` | Skidpad con piloto: cuánto aguanta antes de salirse de la línea | Simulink | 4 min |
+| `ejemplo_6_contra_autos_reales` | Nuestro consumo contra el medido por la FSAE en 45 autos | MATLAB | 2 s |
+
+Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora un par de minutos la primera vez.
+
+## Qué instalar
+
+| Para | Hace falta |
+|---|---|
+| Cálculos rápidos | MATLAB R2025b |
+| Auto completo | Además Simulink, Simscape, Multibody, Driveline, Electrical y Battery, y el compilador gratuito MinGW-w64. `iniciar auto` avisa si falta algo |
+
+## Cómo está armado
+
+| Nivel | Qué calcula | Carpeta |
+|---|---|---|
+| 1. Vuelta | Motor, inversor y pack en fórmulas, y la vuelta punto a punto. Milisegundos por vuelta | `nivel1/` |
+| 2. Pack | 22 km vuelta a vuelta: el pack se descarga, baja el voltaje y el motor puede dar menos | `pack/` |
+| 3. Auto completo | Suspensión del CAD, neumáticos, Drexler, EMRAX, Bamocar, pack y piloto | `simulink/` |
+
+Los tres niveles leen los mismos datos: [`esus_params.m`](esus_params.m) para el auto y [`pack/celdas.json`](pack/celdas.json) para las celdas. Cada dato tiene unidad, rango y fuente, y dice si viene de una hoja, del CAD o si es un supuesto. La lista completa está en la [ficha](FICHA.md).
+
+## Cambiar algo
+
+- **Probar un valor sin tocar archivos:** `P = esus_params('auto.masa',305);`
+- **Cambiar un dato para siempre:** edita su fila en `esus_params.m`, anota la fuente y corre `probar_todo`.
+- **Otra celda:** copia un bloque de `pack/celdas.json`, cambia los valores y corre `endurance_e14('TU_CELDA',100,4)`.
+- **Otra pista:** agrega un CSV en `pistas/` con largo, radio y sentido de cada tramo.
+
+Trabaja en una rama, corre `probar_todo` y abre un pull request con lo que cambió y por qué. Si tocaste Simulink, corre `probar_todo auto`.
+
+## Cuánto creerle
+
+El [informe](docs/INFORME.md) muestra cada resultado con el comando que lo reproduce, la comparación con autos reales y lo que todavía no está medido. En corto: las cuentas están comprobadas, pero el modelo **todavía no se compara con una vuelta real del E14**.
+
+## Licencias
+
+`simulink/trabajo/` es una copia modificada de [Formula Student Vehicle with Simscape](https://www.mathworks.com/matlabcentral/fileexchange/172279-formula-student-vehicle-with-simscape), de MathWorks. Se usa con productos MathWorks según su [licencia](simulink/trabajo/LICENSE.md). Se quitaron las mallas 3D de la pista de Hockenheim, que pesaban 80 MB y no se usan.

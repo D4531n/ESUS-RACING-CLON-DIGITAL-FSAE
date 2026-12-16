@@ -1,0 +1,25 @@
+component carga_auxiliar
+% Auxiliares 12 V
+% Bomba, ventiladores, VCU: potencia constante tomada de la barra.
+nodes
+    p = foundation.electrical.electrical;  % +:top
+    n = foundation.electrical.electrical;  % -:bottom
+end
+parameters
+    P = {200,'W'};   % Potencia
+end
+variables
+    i = {0,'A'};  v = {370,'V'};
+end
+branches
+    i : p.i -> n.i;
+end
+equations
+    v == p.v - n.v;
+    if v > {50,'V'}
+        v*i == P;
+    else
+        i == P/{50,'V'}^2*v;
+    end
+end
+end

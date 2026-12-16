@@ -1,0 +1,37 @@
+component drexler
+% Diferencial autoblocante Drexler
+% Reparte el torque por mitades y lo traspasa de la rueda rapida a la lenta por friccion:
+% capacidad = precarga + rampa*|torque de entrada|. La rampa cambia entre empujar (40 grados) y retener (50 grados). El signo lo pone la diferencia de giro.
+nodes
+    D = foundation.mechanical.rotational.rotational;  % D:left
+    I = foundation.mechanical.rotational.rotational;  % izq:right
+    E = foundation.mechanical.rotational.rotational;  % der:right
+end
+outputs
+    dw = {0,'rad/s'};  % dw:right
+    Qo = {0,'W'};      % calor:right
+end
+parameters
+    Tpre  = {10,'N*m'};    % Precarga
+    kramp = {0,'1'};       % Bloqueo al empujar (fraccion del torque de entrada, por lado)
+    kfren = {0,'1'};       % Bloqueo al retener (fraccion del torque de entrada, por lado)
+    eps0  = {0.2,'rad/s'}; % Giro relativo en que la friccion llega a su tope
+end
+parameters (Access=private)
+    dT = {1,'N*m'};        % ancho de la transicion suave entre empujar y retener
+end
+variables
+    tD = {0,'N*m'};  tI = {0,'N*m'};  tE = {0,'N*m'};  Tf = {0,'N*m'};
+end
+branches
+    tD : D.t -> *;  tI : I.t -> *;  tE : E.t -> *;
+end
+equations
+    D.w == (I.w + E.w)/2;
+    dw == I.w - E.w;
+    Tf == (Tpre + (kramp + kfren)/2*sqrt(tD^2 + dT^2) + (kramp - kfren)/2*tD)*tanh(dw/eps0);   % kramp*tD al empujar, -kfren*tD al retener, sin quiebre en cero
+    tI == -tD/2 + Tf;
+    tE == -tD/2 - Tf;
+    Qo == Tf*dw;               % calor en los discos: nunca negativo
+end
+end

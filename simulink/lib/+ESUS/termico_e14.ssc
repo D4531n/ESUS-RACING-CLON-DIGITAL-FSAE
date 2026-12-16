@@ -1,0 +1,34 @@
+component termico_e14
+% Temperaturas del E14
+% Motor + Bamocar como una masa que se enfria al aire, y el pack que se enfria con lo que de su ventilacion.
+% Reemplaza el circuito de agua de la plantilla (4 motores, 150 estados), que no es el del auto.
+nodes
+    M = foundation.thermal.thermal;   % motor:left
+    B = foundation.thermal.thermal;   % pack:right
+    A = foundation.thermal.thermal;   % aire:right
+end
+outputs
+    Tm = {300,'K'};  % Tmotor:right
+    Tb = {300,'K'};  % Tpack:right
+    Ta = {300,'K'};  % Taire:right
+end
+parameters
+    Cm  = {8000,'J/K'};  % Motor + Bamocar: masa por calor especifico
+    UAm = {60,'W/K'};    % Motor + Bamocar al aire, por el radiador
+    UAb = {0,'W/K'};     % Pack al aire (0 = sin ventilacion)
+end
+variables
+    T  = {value={300,'K'},priority=priority.high};  % Temperatura del motor
+    qm = {0,'W'};  qb = {0,'W'};  qa = {0,'W'};
+end
+branches
+    qm : M.Q -> *;  qb : B.Q -> *;  qa : A.Q -> *;
+end
+equations
+    T == M.T;
+    Cm*T.der == qm - UAm*(T - A.T);
+    qb == UAb*(B.T - A.T);
+    qa == -qb - UAm*(T - A.T);
+    Tm == T;  Tb == B.T;  Ta == A.T;
+end
+end
