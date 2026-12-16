@@ -14,7 +14,7 @@ Este informe es para revisarlo corriéndolo. Cada afirmación trae el comando qu
 iniciar
 probar_todo             % cálculos, menos de 1 minuto
 probar_todo electrico   % agrega motor, inversor y pack en Simulink
-probar_todo auto        % agrega el auto completo, unos 15 minutos
+probar_todo auto        % agrega el auto completo, unos 10 minutos
 ```
 
 Para probar que las pruebas no dicen PASA a todo, cambia algo a propósito. Por ejemplo, pon la masa en 400 kg en `esus_params.m`: la primera prueba tiene que fallar.
@@ -30,6 +30,7 @@ Para probar que las pruebas no dicen PASA a todo, cambia algo a propósito. Por 
 | Energía de una vuelta con P50B 100S4P | 0,5911 kWh en Simulink | 0,5916 kWh en el cálculo rápido |
 | Peso del auto completo en Simulink | 318,0 kg | 318 kg en la planilla |
 | 75 m con el auto completo | 5,39 s | 5,39 s en el cálculo rápido |
+| Rodada libre a 75 km/h, auto completo | frena a 0,628 m/s² | 0,62 m/s² con la fórmula a mano |
 | Balance de energía en esa corrida | 0,28 % de error | 0 % |
 
 Ojo con lo que prueba cada fila. OptimumLap, ode45 y Simulink son programas distintos, pero usan los mismos datos del auto. Que coincidan demuestra que no hay errores de cálculo. No demuestra que los datos sean los del auto real.
@@ -93,6 +94,19 @@ Un detalle de la tabla de packs: varios llegan justo a 19,5 o 21,7 km porque el 
 | Temperatura de las celdas | Sin enfriamiento | Termocupla en un módulo de prueba |
 
 La primera fila es la más importante. Con una sola vuelta registrada, esta página pasa de "las cuentas están bien" a "el modelo acierta con tanto error".
+
+## Límites del auto completo en Simulink
+
+El auto completo parte de una plantilla de MathWorks. De los 328 valores numéricos que describen la plantilla, 110 ya son del E14: masas, puntos de suspensión del CAD, resortes, frenos y aerodinámica. El motor, el Bamocar, el pack y el Drexler son bloques propios. El resto sigue siendo de la plantilla, por ejemplo las inercias de varias piezas de la suspensión.
+
+Además hay cuatro cosas que resolver con el equipo:
+
+- **Relación entre resorte y rueda:** el CAD da 0,44 y la planilla dice 0,52. El modelo usa la del CAD.
+- **Suspensión trasera:** con los puntos del CAD, la rueda abre su caída al comprimirse y el centro de balanceo queda 260 mm bajo el suelo.
+- **Diferencial:** el Drexler cotizado es autoblocante. La planilla dice *open*.
+- **Neumático:** es el de la plantilla, escalado al tamaño y agarre supuestos del nuestro. No hay ensayo propio.
+
+Por eso el auto completo sirve para aceleración, energía y consumo, pero todavía no para afinar la suspensión.
 
 ## Por qué corre rápido
 

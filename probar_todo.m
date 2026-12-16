@@ -25,8 +25,8 @@ if n >= 3
     fprintf('\n3. AUTO COMPLETO EN SIMULINK\n');
     x = tic; w = pesar_e14; rev('Peso en las cuatro ruedas [kg]',w.total_kg,P.auto.masa,0.5,x); rev('Peso atras [%]',100*w.atras,100*P.auto.frac_trasera,0.2,x);
     x = tic; poner_e14(struct('v0',80/3.6,'t_pedal',100)); q = correr_e14('rodada',3); d = q.datos; v = interp1(d.t,d.vx,1.5); rr = P.rueda.radio; G = P.trans.relacion; A = 0.5*P.aero.rho*P.aero.area*v^2;
-    me = P.auto.masa + (4*P.rueda.inercia+P.motor.inercia*G^2)/rr^2; arr = (P.motor.perd_lineal+P.motor.perd_cuad*v/rr*G)*G/rr; fr = (A*P.aero.Cd + P.rueda.Crr*(P.auto.masa*g+A*P.aero.Cl_abajo) + arr)/me;
-    rev('Rodada libre a 75 km/h: frenado [m/s2]',(interp1(d.t,d.vx,0.5)-interp1(d.t,d.vx,2.5))/2,fr,0.05,x);
+    me = P.auto.masa + (4*P.rueda.inercia+P.motor.inercia*G^2)/rr^2; fr = (A*P.aero.Cd + P.rueda.Crr*(P.auto.masa*g+A*P.aero.Cl_abajo))/me;   % aire y rodadura: el roce interno del motor lo paga el pack, aqui y en nivel1
+    rev('Rodada libre a 75 km/h: frenado [m/s2]',(interp1(d.t,d.vx,0.5)-interp1(d.t,d.vx,2.5))/2,fr,0.02,x);
     x = tic; poner_e14(struct('v0',0.1,'t_pedal',1)); q = correr_e14('recta',7.5); N = esus_vuelta(P,M,esus_pista('aceleracion_75m')); rev('75 m: auto completo contra calculo simple [s]',q.t75-1,N.t,0.15,x);
     e = energia_e14(q.datos,P); rev('Balance de energia en los 75 m: lo que falta o sobra [%]',e.error_pct,0,1,x);
     x = tic; i = ocho_e14(10.2); q = correr_e14('ocho',(i.largo-12)/10); o = medir_ocho(q.datos,i); rev('Skidpad con piloto: cuanto se sale de la linea [m]',o.desvio_max,0,0.25,x); rev('Skidpad: tiempo de vuelta [s]',o.vuelta,2*pi*i.R/o.v_media,0.1,x);

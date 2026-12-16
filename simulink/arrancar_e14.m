@@ -2,7 +2,7 @@ function arrancar_e14()
 % Carga la plantilla FSAE de trabajo/ sin abrir ventanas. Reemplaza a openProject + startup_sm_car:
 % mismos pasos, menos la pagina de ayuda y el modelo en pantalla.
 aqui = fileparts(mfilename('fullpath')); T = fullfile(aqui,'trabajo');
-addpath(aqui, fullfile(aqui,'lib'), fullfile(aqui,'neumatico'), fullfile(aqui,'..'), fullfile(aqui,'..','nivel1'));
+addpath(aqui, fullfile(aqui,'lib'), fullfile(aqui,'neumatico'), fullfile(aqui,'..'), fullfile(aqui,'..','nivel1'), fullfile(aqui,'..','carroceria'));
 p = [T; fullfile(T, regexp(strtrim(fileread(fullfile(aqui,'rutas_plantilla.txt'))),'\r?\n','split'))'];
 p = p(cellfun(@isfolder,p)); addpath(strjoin(p, pathsep));
 cfg = fullfile(T,'work'); if ~isfolder(cfg), mkdir(cfg); end

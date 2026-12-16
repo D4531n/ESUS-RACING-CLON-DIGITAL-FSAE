@@ -2,7 +2,7 @@
 
 Modelo en MATLAB y Simulink del E14, el auto eléctrico de Formula SAE de ESUS Racing (USACH). Sirve para probar cambios en el auto antes de fabricarlos o comprarlos: packs de baterías, relación de cadena, masa, aerodinámica, suspensión.
 
-![Skidpad con piloto](docs/img/skidpad.png)
+![El modelo en Simulink: a la izquierda la plantilla de MathWorks, a la derecha el E14](carroceria/antes_y_ahora.png)
 
 ## Partir en tres pasos
 
@@ -30,6 +30,8 @@ En menos de un minuto tienes el modelo listo y una lista de pruebas que dice PAS
 
 Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora un par de minutos la primera vez.
 
+![Skidpad con piloto](docs/img/skidpad.png)
+
 ## Qué instalar
 
 | Para | Hace falta |
@@ -43,7 +45,7 @@ Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que dem
 |---|---|---|
 | 1. Vuelta | Motor, inversor y pack en fórmulas, y la vuelta punto a punto. Milisegundos por vuelta | `nivel1/` |
 | 2. Pack | 22 km vuelta a vuelta: el pack se descarga, baja el voltaje y el motor puede dar menos | `pack/` |
-| 3. Auto completo | Suspensión del CAD, neumáticos, Drexler, EMRAX, Bamocar, pack y piloto | `simulink/` |
+| 3. Auto completo | Suspensión del CAD, neumáticos, Drexler, EMRAX, Bamocar, pack y piloto. La forma del auto está en `carroceria/` y no cambia los cálculos | `simulink/` |
 
 Los tres niveles leen los mismos datos: [`esus_params.m`](esus_params.m) para el auto y [`pack/celdas.json`](pack/celdas.json) para las celdas. Cada dato tiene unidad, rango y fuente, y dice si viene de una hoja, del CAD o si es un supuesto. La lista completa está en la [ficha](FICHA.md).
 

@@ -12,5 +12,5 @@ for e = 1:2
     a = sprintf('Axle%d',e); D = V.Brakes.(a); D.DiscAndPad.lMeanRadius.Value = P.freno.r_disco; D.DiscAndPad.rMuStatic.Value = 1.1*P.freno.mu; D.DiscAndPad.rMuKinetic.Value = P.freno.mu;
     D.DiscAndPad.NPads.Value = 6-2*e; D.Caliper.lCylinderDiameter.Value = P.freno.d_piston; D.Caliper.pMax.Value = P.freno.p_max; V.Brakes.(a) = D;
 end
-V = datos_tren_e14(V,P);
+V = carroceria_e14(datos_tren_e14(V,P));
 end

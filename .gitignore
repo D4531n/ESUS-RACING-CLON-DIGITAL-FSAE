@@ -26,3 +26,4 @@ pack/exportar_pack.m
 simulink/describir_e14.m
 simulink/trabajo/Libraries/Vehicle/Utilities/Custom_lib.slx
 resultados/simscape_hoy_contra_nuevo.csv
+carroceria/*.mp4
