@@ -13,4 +13,7 @@ if isfield(d,'volante'), M.Steer.t.Value = d.volante(1,:); M.Steer.aWheel.Value 
 assignin('base','Maneuver',M);
 K = evalin('base','Control'); T0 = max(V.Powertrain.Power.E14.tabla.Tm(:)); K.Default.maxTrqRequest = T0; K.Default.pcnt_torque_on_f = 0; assignin('base','Control',K);   % pedal a fondo = torque maximo, todo atras
 set_param([m '/Controller/Default/Power Control'],'trq_rate_up','5000'); sm_car_config_vehicle(m,false);
+q = {'Powertrain/Power',V.Powertrain.Power.class.Value;'Powertrain/Driveline',V.Powertrain.Driveline.class.Value;'Chassis/Body/Body Geometry',V.Chassis.Body.BodyGeometry.class.Value};   % al simular se elige solo; aqui se adelanta para que el diagrama muestre el E14
+for k = 1:3, set_param([m '/Vehicle/Vehicle/' q{k,1}],'LabelModeActiveChoice',q{k,2}); end
+d = get_param([m '/Vehicle'],'MaskDisplay'); set_param([m '/Vehicle'],'MaskDisplay',[d ' ']); set_param([m '/Vehicle'],'MaskDisplay',d);      % vuelve a dibujar la foto del auto en el bloque
 end

@@ -1,6 +1,12 @@
 function t = tablas_e14(P)
-% Torque maximo y corriente de fase del EMRAX 228 MV + Bamocar segun velocidad y voltaje EN BORNES.
+%TABLAS_E14  Torque maximo y corriente de fase del EMRAX 228 MV + Bamocar segun velocidad y voltaje EN BORNES.
 % Mismas ecuaciones de nivel1/esus_motor.m; aqui la caida del pack no entra, porque el pack es otro bloque.
+% Calcularlas toma cerca de 1 minuto. Por eso se guardan en tablas_e14.mat, con los datos y el codigo de los que salieron: si algo de eso cambia, se calculan de nuevo.
+persistent g, aqui = fileparts(mfilename('fullpath')); leer = @(f) erase(fileread(f),char(13)); d = {P.motor,P.inv,P.ctrl.debilita,leer(fullfile(aqui,'tablas_e14.m')),leer(fullfile(aqui,'..','nivel1','esus_motor.m'))};
+if ~isempty(g) && isequaln(g.d,d), t = g.t; return, end, f = fullfile(aqui,'tablas_e14.mat'); if isfile(f), g = load(f); if isequaln(g.d,d), t = g.t; return, end, end
+t = calcular(P); g = struct('d',{d},'t',t); try save(f,'-struct','g'); catch, end                     % sin permiso para escribir solo se pierde el ahorro
+end
+function t = calcular(P)
 m = P.motor; pp = m.pares; r2 = sqrt(2); Vs = @(V) P.inv.modulacion*V/sqrt(3);
 M = esus_motor(P); psi = M.psi; Rs = M.Rs; L = M.L_ef; k0 = m.kT_nominal; sat = max((k0*m.I_pico-m.T_pico)/m.I_pico^2,0);
 Imax = min(P.inv.I_pico, m.I_pico*r2); ID = -linspace(0,Imax,1601); if ~P.ctrl.debilita, ID = 0; end

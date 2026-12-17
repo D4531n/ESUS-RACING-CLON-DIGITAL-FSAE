@@ -1,6 +1,6 @@
 %% Que pack termina el endurance de 22 km
 % Cambia la celda, las celdas en serie (S) y en paralelo (P) y vuelve a correr.
-iniciar; celda = 'P50B'; S = 100; Pn = 4;                             % celdas disponibles: MELASTA, P45B, P50B (pack/celdas.json)
+iniciar; celda = 'P50B'; S = 100; Pn = 4;                             % celdas disponibles: MELASTA, P45B, P50B, EVE50PL, RS50 (pack/celdas.json)
 A = endurance_e14(celda,S,Pn); R = ajusta_tope(celda,S,Pn);           % A: a fondo.  R: con el limite de potencia que deja 10 % de carga
 fprintf('\n%s\nPack: %.1f kWh, %.1f kg de celdas, %.0f V lleno\n',[celda ' ' num2str(S) 'S' num2str(Pn) 'P'],A.kWh_pack,A.kg_celdas,A.Vmax);
 fprintf('A fondo: recorre %.1f de 22 km, %.2f kWh por vuelta\n',A.km,A.tabla.kWh(1));

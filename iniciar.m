@@ -4,7 +4,7 @@ function iniciar(que)
 %   iniciar auto      ademas carga el auto completo en Simulink (entre 2 y 6 minutos la primera vez).
 %   iniciar auto ver  lo mismo y abre el modelo en pantalla.
 arguments (Repeating), que (1,:) char, end
-r = fileparts(mfilename('fullpath')); addpath(r, fullfile(r,'nivel1'), fullfile(r,'pack'), fullfile(r,'pruebas'), fullfile(r,'ejemplos'), fullfile(r,'simulink'), fullfile(r,'carroceria'));
+r = fileparts(mfilename('fullpath')); addpath(r, fullfile(r,'nivel1'), fullfile(r,'pack'), fullfile(r,'pruebas'), fullfile(r,'ejemplos'), fullfile(r,'simulink'), fullfile(r,'carroceria'), fullfile(r,'juego'));
 solo = isscalar(dbstack);                                            % llamado desde un ejemplo no repite los mensajes
 if solo, fprintf('ESUS Racing, clon digital del E14\n'); end
 if isMATLABReleaseOlderThan('R2025b'), warning('clon:version','Se hizo en MATLAB R2025b. Los calculos rapidos deberian correr igual, pero los modelos de Simulink no abren en una version anterior.'); end
@@ -22,13 +22,14 @@ if ~bdIsLoaded('sm_car') || ~evalin('base','exist(''Vehicle'',''var'')')
     fprintf('  2 de 2  Modelo de Simulink...'); x = tic; avisos = evalc('load_system(''sm_car'');'); fprintf(' listo (%.0f s)\n',toc(x)); explicar(avisos,r,ismember('Simscape Fluids',{v.Name}));
 end
 poner_e14; if any(strcmp(que,'ver')), open_system('sm_car'); end
-if solo, fprintf('Listo. Ahora puedes correr:\n'); fila('ejemplo_4_aceleracion','75 m a fondo, 1 minuto'); fila('ver_animacion','lo mismo en 3D, 2 minutos'); fila('ejemplo_5_ocho','el ocho con piloto, 4 minutos'); end
+if solo, fprintf('Listo. Ahora puedes correr:\n'); fila('garaje','la ventana del E14: pestana Sistema para ver, abrir y correr el Simulink'); fila('ejemplo_4_aceleracion','75 m a fondo, 1 minuto'); fila('ver_animacion','lo mismo en 3D, 2 minutos'); fila('ejemplo_5_ocho','el ocho con piloto, 4 minutos'); end
 end
 
 function mostrar_menu
 fprintf('Listo. Si es tu primera vez, parte por la visita guiada:\n');
 fila('open recorrido','explica el clon paso a paso, con graficos. Se corre por secciones con Ctrl+Enter');
 fprintf('Despues:\n');
+fila('garaje','el E14 en una ventana: cambias bateria, cadena o peso y ves cuanto ganas o pierdes');
 fila('probar_todo','comprueba que todo da lo que debe dar, menos de 1 minuto');
 fila('ejemplo_1_vuelta','una vuelta de endurance'); fila('ejemplo_2_pack','que bateria termina los 22 km'); fila('ejemplo_3_cambiar_dato','que pasa si cambia un dato del auto');
 fila('ejemplo_6_contra_autos_reales','nuestro consumo contra el de autos reales'); fila('iniciar auto','carga el auto completo de Simulink, entre 2 y 6 minutos');

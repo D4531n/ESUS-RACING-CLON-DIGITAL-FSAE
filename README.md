@@ -31,6 +31,7 @@ Después corre `probar_todo`: en menos de un minuto muestra una lista de pruebas
 | Ejemplo | Qué responde | Necesita | Demora |
 |---|---|---|---|
 | `open recorrido` | Qué es el clon y cómo se usa, paso a paso. **Parte por aquí** | MATLAB | A tu ritmo |
+| `garaje` | El E14 en una ventana: cambias batería, cadena, peso o agarre y ves cuánto ganas o pierdes contra el auto de hoy. La pestaña Sistema muestra y abre los diagramas de Simulink | MATLAB. Sistema pide Simulink | A tu ritmo |
 | `ejemplo_1_vuelta` | Velocidad, torque y potencia en una vuelta de endurance | MATLAB | 1 s |
 | `ejemplo_2_pack` | Si un pack termina los 22 km, y con qué límite de potencia | MATLAB | 3 s |
 | `ejemplo_3_cambiar_dato` | Qué pasa con el tiempo si cambia un dato del auto | MATLAB | 2 s |
@@ -38,6 +39,8 @@ Después corre `probar_todo`: en menos de un minuto muestra una lista de pruebas
 | `ejemplo_5_ocho` | Skidpad con piloto: cuánto aguanta antes de salirse de la línea | Simulink | 4 min |
 | `ver_animacion` | El E14 andando en 3D, en la recta de 75 m. Correr antes `iniciar auto` | Simulink | 2 min |
 | `ejemplo_6_contra_autos_reales` | Nuestro consumo contra el medido por la FSAE en 45 autos | MATLAB | 2 s |
+
+![La ventana del garaje](docs/img/garaje.png)
 
 Los que dicen Simulink cargan primero el auto completo (`iniciar auto`), que demora entre 2 y 6 minutos la primera vez.
 
